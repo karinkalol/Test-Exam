@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корочки.есть - ДПО</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo-container">
+            <img src="images/logo.png" alt="Логотип" class="site-logo">
+            <h1>Корочки.есть</h1>
+        </div>
+        <nav>
+            <button onclick="showPage('slider')" id="nav-slider">О нас</button>
+            <button onclick="showPage('auth')" id="nav-auth">Вход</button>
+            <button onclick="showPage('register')" id="nav-reg">Регистрация</button>
+            <button onclick="logout()" id="nav-logout" style="display: none;">Выход</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="slider" class="page active">
+            <div class="slider-container">
+                <div class="slide fade"><img src="images/1.jpg" alt="Обучение"></div>
+                <div class="slide fade"><img src="images/2.jpg" alt="Курсы"></div>
+                <div class="slide fade"><img src="images/3.jpg" alt="Диплом"></div>
+                <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+                <a class="next" onclick="plusSlides(1)">&#10095;</a>
+            </div>
+            <h2>Добро пожаловать в портал дополнительного образования!</h2>
+        </section>
+
+        <section id="register" class="page">
+            <h2>Регистрация</h2>
+            <form id="regForm">
+                <input type="text" id="regLogin" placeholder="Логин (не менее 6 символов)" required>
+                <input type="password" id="regPass" placeholder="Пароль (минимум 8 символов)" required>
+                <input type="text" id="regFio" placeholder="ФИО" required>
+                <input type="tel" id="regPhone" placeholder="Телефон (8(XXX)XXX-XX-XX)" pattern="8\(\d{3}\)\d{3}-\d{2}-\d{2}" required>
+                <input type="email" id="regEmail" placeholder="Email" required>
+                <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+                <p>Есть аккаунт? <a href="#" onclick="showPage('auth')">Войти</a></p>
+            </form>
+        </section>
+
+        <section id="auth" class="page">
+            <h2>Авторизация</h2>
+            <form id="authForm">
+                <input type="text" id="authLogin" placeholder="Логин" required>
+                <input type="password" id="authPass" placeholder="Пароль" required>
+                <button type="submit" class="btn btn-primary">Войти</button>
+                <p>Еще не зарегистрированы? <a href="#" onclick="showPage('register')">Регистрация</a></p>
+            </form>
+        </section>
+
+        <section id="applications" class="page">
+            <h2>Ваши заявки</h2>
+            <button onclick="showPage('new-application')" class="btn btn-primary" style="margin-bottom: 20px;">+ Создать заявку</button>
+            <div id="appList"></div>
+        </section>
+
+        <section id="new-application" class="page">
+            <h2>Создание заявки</h2>
+            <form id="appForm">
+                <input type="text" id="appName" placeholder="Наименование курса" required>
+                <label for="appDate" style="display:block; margin-top:10px; font-weight:bold;">Желаемая дата начала обучения:</label>
+                <input type="date" id="appDate" required>
+                
+                <p style="margin-top: 15px; font-weight:bold;">Способ оплаты:</p>
+                <div class="payment-options">
+                    <label><input type="radio" name="payment" value="Наличные" checked> Наличные</label>
+                    <label><input type="radio" name="payment" value="Перевод по номеру телефона"> Перевод по номеру телефона</label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="margin-top: 20px;">Отправить</button>
+                <button type="button" onclick="showPage('applications')" class="btn btn-secondary">Назад</button>
+            </form>
+        </section>
+
+        <section id="admin" class="page">
+            <h2>Панель администратора</h2>
+            <div id="adminList"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
